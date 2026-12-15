@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE, CATEGORIES } from '../site.config';
+import { SITE, CATEGORIES, storeList } from '../site.config';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 9);
 const schema = {
@@ -15,7 +15,7 @@ const schema = {
 ---
 <Base schema={schema}>
   <section class="hero">
-    <h1>Today's best Amazon.in deals 🇮🇳</h1>
+    <h1>Today's best deals on {storeList()} 🇮🇳</h1>
     <p>{SITE.tagline}. We dig through thousands of listings so you only see products worth your money.</p>
     <a class="btn" href="/blog/">See the latest deals</a>
   </section>

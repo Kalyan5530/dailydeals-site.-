@@ -2,8 +2,9 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import DealBox from '../../components/DealBox.astro';
-import { SITE, CATEGORIES, amazonUrl } from '../../site.config';
+import { SITE, CATEGORIES } from '../../site.config';
 import { getPosts, fmtDate } from '../../lib/posts';
+import { dealHref, visibleDeals } from '../../lib/deals';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -15,6 +16,7 @@ const d = post.data;
 const cat = CATEGORIES.find((c) => c.slug === d.category)!;
 const url = new URL(`/blog/${post.id}/`, SITE.url).toString();
 const updated = d.updated ?? d.date;
+const deals = visibleDeals(d.deals);
 
 const schema = [
   {
@@ -39,16 +41,16 @@ const schema = [
       { '@type': 'ListItem', position: 3, name: d.title, item: url },
     ],
   },
-  ...(d.deals.length
+  ...(deals.length
     ? [{
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         name: d.title,
-        itemListElement: d.deals.map((x, i) => ({
+        itemListElement: deals.map((x, i) => ({
           '@type': 'ListItem',
           position: i + 1,
           name: x.title,
-          url: amazonUrl({ asin: x.asin, url: x.url, search: x.search ?? x.title }),
+          url: dealHref(x),
         })),
       }]
     : []),
@@ -64,9 +66,9 @@ const schema = [
       <p class="disclosure-box">This post has affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. <a href="/disclosure/">Learn more</a>.</p>
     </header>
     <div class="prose"><Content components={{ DealBox }} /></div>
-    {d.deals.length > 0 && (
+    {deals.length > 0 && (
       <section class="deals" aria-label="Deals">
-        {d.deals.map((x, i) => <DealBox {...x} rank={i + 1} asOf={updated} />)}
+        {deals.map((x, i) => <DealBox {...x} rank={i + 1} asOf={updated} />)}
       </section>
     )}
   </article>

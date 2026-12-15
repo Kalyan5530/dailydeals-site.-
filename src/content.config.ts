@@ -1,15 +1,28 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { CATEGORIES } from './site.config';
+import { CATEGORIES, STORE_IDS } from './site.config';
 
 const categorySlugs = CATEGORIES.map((c) => c.slug) as [string, ...string[]];
 
+const store = z.enum(STORE_IDS);
+
+// The same product on another store, shown as an extra "Also on Flipkart" button.
+const altOffer = z.object({
+  store,
+  search: z.string().optional(), // store search words (defaults to the deal title)
+  url: z.string().url().optional(), // plain product URL on that store
+  link: z.string().url().optional(), // ready-made affiliate link from a network
+});
+
 export const deal = z.object({
   title: z.string(),
-  asin: z.string().optional(), // e.g. B0XXXXXXX (preferred: links straight to the product)
-  search: z.string().optional(), // fallback: an Amazon.in search query
-  url: z.string().url().optional(), // or a full amazon.in URL
+  store: store.default('amazon'), // amazon | flipkart | myntra
+  asin: z.string().optional(), // Amazon only, e.g. B0XXXXXXX (links straight to the product)
+  search: z.string().optional(), // fallback: a search query on the store
+  url: z.string().url().optional(), // or a full product URL on the store
+  link: z.string().url().optional(), // or a ready-made affiliate link (EarnKaro / Cuelinks short link)
+  also: z.array(altOffer).default([]),
   price: z.number().optional(), // deal price in ₹
   mrp: z.number().optional(), // list price in ₹ (shows % off)
   rating: z.number().min(0).max(5).optional(),

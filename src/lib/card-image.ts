@@ -31,7 +31,7 @@ export async function renderCard(opts: { title: string; category: string; count:
       h('div', { display: 'flex', flexDirection: 'column', gap: 24, width: '100%' }, [
         h('div', { display: 'flex', fontSize: pin ? 34 : 26, color: '#d95a00', fontWeight: 800, textTransform: 'uppercase', letterSpacing: 2 }, cat),
         h('div', { display: 'block', width: '100%', fontSize: pin ? 84 : 56, fontWeight: 800, lineHeight: 1.12 }, opts.title),
-        opts.count ? h('div', { display: 'flex', fontSize: pin ? 38 : 28 }, `${opts.count} handpicked picks on Amazon.in`) : h('div', { display: 'flex' }, ''),
+        opts.count ? h('div', { display: 'flex', fontSize: pin ? 38 : 28 }, `${opts.count} handpicked deals`) : h('div', { display: 'flex' }, ''),
       ]),
       h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'center' }, [
         h('div', { display: 'flex', background: '#ff6b00', color: '#fff', padding: '18px 32px', borderRadius: 16, fontSize: pin ? 38 : 28, fontWeight: 800 }, 'See the deals'),
