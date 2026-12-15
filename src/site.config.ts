@@ -43,3 +43,20 @@ export function amazonUrl(opts: { asin?: string; search?: string; url?: string }
 
 export const inr = (n: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+
+// ------------------------------------------------------------
+//  GOOGLE ADS (paid traffic). Everything stays OFF while `id` is ''.
+//  Setup steps: docs/GOOGLE-ADS.md
+// ------------------------------------------------------------
+export const GOOGLE_ADS = {
+  // Google tag ID from Google Ads -> Goals -> Conversions, looks like 'AW-1234567890'.
+  id: '',
+  // Conversion label of the "Amazon outbound click" action (the part after the '/'
+  // in send_to: 'AW-1234567890/AbCdEfGh123'). Leave '' to load the tag without conversions.
+  amazonClickLabel: '',
+  // A SECOND Amazon tracking ID used only for visitors who arrived from a Google ad
+  // (create it in Associates Central -> Manage Tracking IDs, e.g. 'dailydeal-ads-21').
+  // Your Associates earnings report then shows exactly what the ads earned.
+  // Leave '' to use AMAZON_TAG for everyone.
+  adsAmazonTag: '',
+};
