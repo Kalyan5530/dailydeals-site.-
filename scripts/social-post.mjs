@@ -34,11 +34,16 @@ if (flag !== '--send') { console.log(text); process.exit(0); }
 
 const { TELEGRAM_BOT_TOKEN: token, TELEGRAM_CHAT_ID: chat } = process.env;
 if (!token || !chat) { console.log('TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set, skipping send'); process.exit(0); }
-const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-  method: 'POST',
-  headers: { 'content-type': 'application/json' },
-  body: JSON.stringify({ chat_id: chat, text, link_preview_options: { url, prefer_large_media: true } }),
-});
-const body = await res.json();
+const api = (method, payload) =>
+  fetch(`https://api.telegram.org/bot${token}/${method}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).then((r) => r.json());
+
+// Prefer the auto-generated portrait card as a photo post; fall back to a text post with a link preview.
+const photo = `https://dailydealsworldwide.shop/social/${slug}.png`;
+let body = text.length <= 1024 ? await api('sendPhoto', { chat_id: chat, photo, caption: text }) : { ok: false };
+if (!body.ok) body = await api('sendMessage', { chat_id: chat, text, link_preview_options: { url, prefer_large_media: true } });
 if (!body.ok) { console.error('Telegram error:', body.description); process.exit(1); }
 console.log(`Sent to ${chat}: message ${body.result.message_id}`);

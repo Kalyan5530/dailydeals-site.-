@@ -55,7 +55,7 @@ const schema = [
     : []),
 ];
 ---
-<Base title={d.title} description={d.description} type="article" schema={schema}>
+<Base title={d.title} description={d.description} type="article" schema={schema} image={`/og/${post.id}.png`}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/category/${cat.slug}/`}>{cat.name}</a></nav>
   <article class="post">
     <header>
