@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { CATEGORIES, SITE, amazonUrl } from '../../site.config';
+import { getPosts } from '../../lib/posts';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.category === cat.slug);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${cat.name} deals`,
+  url: `${SITE.url}/category/${cat.slug}/`,
+  description: cat.blurb,
+};
+---
+<Base title={`Best ${cat.name} deals on Amazon India`} description={`Handpicked ${cat.name.toLowerCase()} deals on Amazon.in. ${cat.blurb}`} schema={schema}>
+  <h1>{cat.emoji} {cat.name} deals</h1>
+  <p>{cat.blurb}</p>
+  {posts.length ? (
+    <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+  ) : (
+    <p class="muted">New {cat.name.toLowerCase()} deals are coming soon.</p>
+  )}
+  <p><a class="btn" href={amazonUrl({ search: cat.name })} target="_blank" rel="sponsored nofollow noopener">Browse all {cat.name} on Amazon.in →</a></p>
+</Base>

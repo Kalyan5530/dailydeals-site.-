@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site.config';
+const updated = '15 December 2026';
+---
+<Base title="Privacy policy" description={`How ${SITE.name} handles your data.`}>
+  <article class="prose">
+    <h1>Privacy policy</h1>
+    <p class="muted">Last updated: {updated}</p>
+    <p>This policy explains what information {SITE.name} ("we", "us") collects when you visit {SITE.url}, and how it is used. We follow India's Digital Personal Data Protection Act, 2023 principles of purpose limitation and data minimisation.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>No accounts, no forms.</strong> We do not ask for your name, phone number or address.</li>
+      <li><strong>Hosting logs.</strong> Our host (Cloudflare) may process technical data such as IP address, browser type and pages visited to deliver and secure the site.</li>
+      <li><strong>Analytics.</strong> If enabled, we use privacy-friendly, cookie-less analytics (Cloudflare Web Analytics) to count visits in aggregate.</li>
+    </ul>
+    <h2>Amazon and affiliate links</h2>
+    <p>Our links go to Amazon.in. When you click one, Amazon may set cookies on your device to track the referral so we can earn a commission. Amazon's own <a href="https://www.amazon.in/gp/help/customer/display.html?nodeId=200534380" rel="nofollow noopener" target="_blank">privacy notice</a> applies to anything you do on Amazon.in.</p>
+    <h2>Third-party cookies</h2>
+    <p>Third parties, including Amazon, may place and read cookies on your browser, or use web beacons to collect information, as a result of ad serving on this site.</p>
+    <h2>Your choices</h2>
+    <p>You can block or delete cookies in your browser settings. The site works fully without cookies.</p>
+    <h2>Children</h2>
+    <p>This site is not directed at children under 18 and we do not knowingly collect their data.</p>
+    <h2>Contact</h2>
+    <p>For any privacy question or request, email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>.</p>
+  </article>
+</Base>

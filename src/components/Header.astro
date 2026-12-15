@@ -1,0 +1,20 @@
+---
+import { SITE, CATEGORIES } from '../site.config';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="logo" aria-label={`${SITE.name} home`}>🛍️ <span>{SITE.shortName}</span></a>
+    <nav aria-label="Main">
+      <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Latest deals</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+  <nav class="cats container" aria-label="Categories">
+    {CATEGORIES.map((c) => (
+      <a href={`/category/${c.slug}/`} aria-current={path.startsWith(`/category/${c.slug}`) ? 'page' : undefined}>
+        {c.emoji} {c.name}
+      </a>
+    ))}
+  </nav>
+</header>

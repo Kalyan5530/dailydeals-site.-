@@ -1,0 +1,56 @@
+---
+// Reusable product / deal box.
+// Use it automatically via the `deals:` list in a post's frontmatter,
+// or inline inside an .mdx post: <DealBox title="..." asin="B0..." price={499} mrp={999} />
+import { amazonUrl, inr } from '../site.config';
+
+interface Props {
+  title: string;
+  asin?: string;
+  search?: string;
+  url?: string;
+  price?: number;
+  mrp?: number;
+  rating?: number;
+  image?: string;
+  badge?: string;
+  pros?: string[];
+  cons?: string[];
+  summary?: string;
+  rank?: number;
+  asOf?: Date;
+}
+const { title, asin, search, url, price, mrp, rating, image, badge, pros = [], cons = [], summary, rank, asOf } = Astro.props;
+const href = amazonUrl({ asin, url, search: search ?? title });
+const off = price && mrp && mrp > price ? Math.round(((mrp - price) / mrp) * 100) : null;
+const stars = rating ? '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating)) : null;
+const asOfText = asOf?.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<article class="deal">
+  {badge && <span class="badge">{badge}</span>}
+  <div class="deal-media">
+    {image ? <img src={image} alt={title} loading="lazy" width="160" height="160" /> : <span class="deal-ph" aria-hidden="true">{rank ?? '🛒'}</span>}
+  </div>
+  <div class="deal-body">
+    <h3>{rank && <span class="rank">#{rank}</span>} {title}</h3>
+    {stars && <p class="stars" aria-label={`Rated ${rating} out of 5`}>{stars} <span class="muted">{rating}/5</span></p>}
+    {summary && <p>{summary}</p>}
+    {(pros.length > 0 || cons.length > 0) && (
+      <div class="pc">
+        {pros.length > 0 && <ul class="pros">{pros.map((p) => <li>{p}</li>)}</ul>}
+        {cons.length > 0 && <ul class="cons">{cons.map((c) => <li>{c}</li>)}</ul>}
+      </div>
+    )}
+    <div class="deal-cta">
+      {price ? (
+        <p class="price">
+          <strong>{inr(price)}</strong>
+          {mrp && mrp > price && <s class="muted">{inr(mrp)}</s>}
+          {off && <span class="off">{off}% off</span>}
+        </p>
+      ) : null}
+      <a class="btn" href={href} target="_blank" rel="sponsored nofollow noopener">Check price on Amazon →</a>
+    </div>
+    {price && asOfText && <p class="asof muted">Price as of {asOfText}; it may have changed.</p>}
+  </div>
+</article>

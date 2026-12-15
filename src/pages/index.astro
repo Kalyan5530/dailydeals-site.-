@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE, CATEGORIES } from '../site.config';
+import { getPosts } from '../lib/posts';
+const posts = (await getPosts()).slice(0, 9);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: SITE.lang,
+};
+---
+<Base schema={schema}>
+  <section class="hero">
+    <h1>Today's best Amazon.in deals 🇮🇳</h1>
+    <p>{SITE.tagline}. We dig through thousands of listings so you only see products worth your money.</p>
+    <a class="btn" href="/blog/">See the latest deals</a>
+  </section>
+
+  <h2>Shop by category</h2>
+  <div class="cat-grid">
+    {CATEGORIES.map((c) => (
+      <a class="cat" href={`/category/${c.slug}/`}>
+        <span aria-hidden="true">{c.emoji}</span>
+        <strong>{c.name}</strong>
+        <small class="muted">{c.blurb}</small>
+      </a>
+    ))}
+  </div>
+
+  <h2>Latest deal posts</h2>
+  <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+</Base>

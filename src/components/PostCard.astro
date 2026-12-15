@@ -1,0 +1,12 @@
+---
+import { CATEGORIES } from '../site.config';
+import { fmtDate } from '../lib/posts';
+const { post } = Astro.props;
+const cat = CATEGORIES.find((c) => c.slug === post.data.category);
+---
+<a class="card" href={`/blog/${post.id}/`}>
+  <span class="card-emoji" aria-hidden="true">{post.data.heroEmoji}</span>
+  <span class="card-meta">{cat?.name} · {fmtDate(post.data.date)}</span>
+  <h3>{post.data.title}</h3>
+  <p>{post.data.description}</p>
+</a>

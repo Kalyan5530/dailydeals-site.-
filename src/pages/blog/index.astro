@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Latest deals & buying guides" description="All our latest Amazon.in deal roundups and buying guides, newest first.">
+  <h1>Latest deals & buying guides</h1>
+  <div class="grid">{posts.map((p) => <PostCard post={p} />)}</div>
+</Base>

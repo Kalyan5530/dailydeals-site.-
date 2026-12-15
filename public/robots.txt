@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dailydealsworldwide.shop/sitemap-index.xml

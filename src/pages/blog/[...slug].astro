@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DealBox from '../../components/DealBox.astro';
+import { SITE, CATEGORIES, amazonUrl } from '../../site.config';
+import { getPosts, fmtDate } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const cat = CATEGORIES.find((c) => c.slug === d.category)!;
+const url = new URL(`/blog/${post.id}/`, SITE.url).toString();
+const updated = d.updated ?? d.date;
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.date.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { '@type': 'Person', name: SITE.ownerName },
+    publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    mainEntityOfPage: url,
+    inLanguage: SITE.lang,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: cat.name, item: `${SITE.url}/category/${cat.slug}/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+  ...(d.deals.length
+    ? [{
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: d.title,
+        itemListElement: d.deals.map((x, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: x.title,
+          url: amazonUrl({ asin: x.asin, url: x.url, search: x.search ?? x.title }),
+        })),
+      }]
+    : []),
+];
+---
+<Base title={d.title} description={d.description} type="article" schema={schema}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/category/${cat.slug}/`}>{cat.name}</a></nav>
+  <article class="post">
+    <header>
+      <h1>{d.heroEmoji} {d.title}</h1>
+      <p class="muted">By {SITE.ownerName} · <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+        {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}</p>
+      <p class="disclosure-box">This post has affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. <a href="/disclosure/">Learn more</a>.</p>
+    </header>
+    <div class="prose"><Content components={{ DealBox }} /></div>
+    {d.deals.length > 0 && (
+      <section class="deals" aria-label="Deals">
+        {d.deals.map((x, i) => <DealBox {...x} rank={i + 1} asOf={updated} />)}
+      </section>
+    )}
+  </article>
+</Base>
