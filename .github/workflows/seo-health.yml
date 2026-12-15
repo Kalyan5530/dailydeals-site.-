@@ -1,0 +1,64 @@
+name: Weekly SEO health check
+
+# Every Monday 09:00 IST: check every sitemap URL, robots.txt, the IndexNow key, share images and
+# Amazon tags, then resubmit the whole sitemap to IndexNow. Opens (or updates) an issue if anything fails.
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check site
+        id: check
+        run: |
+          set -u
+          SITE=https://dailydealsworldwide.shop
+          KEY=$(ls public | grep -E '^[0-9a-f]{32}\.txt$' | head -1)
+          report=report.md; : > $report; fail=0
+          note() { echo "- $1" >> $report; fail=1; }
+
+          curl -fsS "$SITE/robots.txt" | grep -q "Sitemap: $SITE/sitemap-index.xml" || note "robots.txt is missing the sitemap line"
+          curl -fsS "$SITE/$KEY" >/dev/null || note "IndexNow key file /$KEY is not served"
+          urls=$(curl -fsS "$SITE/sitemap-0.xml" | grep -o '<loc>[^<]*</loc>' | sed 's#</\?loc>##g') || { note "sitemap-0.xml not reachable"; urls=""; }
+          echo "Checking $(echo "$urls" | grep -c . ) URLs"
+          for u in $urls; do
+            code=$(curl -s -o page.html -w '%{http_code}' "$u")
+            [[ "$code" == 200 ]] || { note "$u returned HTTP $code"; continue; }
+            grep -q '<title>' page.html || note "$u has no <title>"
+            grep -q 'name="description"' page.html || note "$u has no meta description"
+            grep -q 'rel="canonical"' page.html || note "$u has no canonical link"
+            if [[ "$u" == */blog/?*/ ]]; then
+              slug=$(basename "$u")
+              [[ $(curl -s -o /dev/null -w '%{http_code}' "$SITE/og/$slug.png") == 200 ]] || note "$u share image /og/$slug.png missing"
+              grep -q 'As an Amazon Associate' page.html || note "$u is missing the Amazon Associates disclosure"
+              bad=$(grep -o 'https://www.amazon.in/[^"]*' page.html | grep -v 'tag=dailydeal056e-21' | head -3 || true)
+              [[ -z "$bad" ]] || note "$u has Amazon links without the tracking tag: $bad"
+            fi
+          done
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+          cat $report
+
+      - name: Resubmit sitemap to IndexNow
+        if: always()
+        run: bash scripts/indexnow.sh --all || echo "::warning::IndexNow resubmit failed"
+
+      - name: Open or update an issue on failure
+        if: steps.check.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="SEO health check failed"
+          body="$(printf 'Weekly check on %s found problems:\n\n%s\n\nRun: %s/%s/actions/runs/%s' "$(date -u +%F)" "$(cat report.md)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq ".[] | select(.title==\"$title\") | .number" | head -1)
+          if [[ -n "$n" ]]; then gh api "repos/$GITHUB_REPOSITORY/issues/$n/comments" -f body="$body" >/dev/null
+          else gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$title" -f body="$body" >/dev/null; fi
+          exit 1
