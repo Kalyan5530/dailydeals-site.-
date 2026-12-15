@@ -5,7 +5,7 @@
 // Your Amazon Associates tracking ID (looks like "yourname-21").
 // Find it at https://affiliate-program.amazon.in -> top-right menu.
 // Replace the placeholder below, commit, and every link updates.
-export const AMAZON_TAG = 'REPLACE-ME-21';
+export const AMAZON_TAG = 'dailydeal056e-21';
 
 export const SITE = {
   name: 'Daily Deals Worldwide',
