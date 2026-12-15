@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "new-post": "node scripts/new-post.mjs"
+    "new-post": "node scripts/new-post.mjs",
+    "social": "node scripts/social-post.mjs",
+    "indexnow": "bash scripts/indexnow.sh"
   },
   "engines": {
     "node": ">=22"

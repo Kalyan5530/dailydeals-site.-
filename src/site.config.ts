@@ -20,6 +20,23 @@ export const SITE = {
   ownerName: 'Kalyan',
 };
 
+// Community channels. Leave a value '' to hide it everywhere on the site.
+// Paste the public invite link once you create the channel.
+export const SOCIAL = {
+  telegram: '', // e.g. 'https://t.me/dailydealsworldwide'
+  whatsapp: '', // e.g. 'https://whatsapp.com/channel/XXXX'
+  instagram: '', // e.g. 'https://instagram.com/dailydealsworldwide'
+  youtube: '', // e.g. 'https://youtube.com/@dailydealsworldwide'
+  pinterest: '', // e.g. 'https://in.pinterest.com/dailydealsworldwide'
+};
+
+// Search engine ownership tokens (only the content="..." value).
+// Easier option: verify through Cloudflare DNS instead and leave these ''.
+export const VERIFY = {
+  google: '',
+  bing: '',
+};
+
 export const CATEGORIES = [
   { slug: 'fashion', name: 'Fashion', emoji: '👗', blurb: 'Clothing, footwear, watches and accessories for men and women.' },
   { slug: 'beauty', name: 'Beauty & Personal Care', emoji: '💄', blurb: 'Skincare, makeup, haircare and grooming essentials.' },

@@ -22,6 +22,16 @@ Instructions for the scheduled job (Claude) that adds one deal post per day.
    - If several runs happen per day, check today's existing posts and pick a different category/topic for each run.
 5. `npm run build` must pass. Then commit as `post: <title>` and push (or open a PR, per current mode).
 
+## SEO rules for titles (quick wins)
+- Target long-tail searches a new site can rank for: "best <product> under ₹<price>", "best <product> for <use case> in India", "<brand A> vs <brand B>". Avoid head terms like "best phones".
+- Put the year in titles of buying guides when relevant ("... in 2027"); update `updated:` when refreshing an old post instead of writing a near-duplicate.
+- In the intro, link to one or two related older posts (`/blog/<slug>/`) and to `/amazon-sale-calendar/` when a sale is near.
+
+## Sale-event timing (India)
+Check `/amazon-sale-calendar/` (src/pages/amazon-sale-calendar.astro). In the **10 days before** a big sale, make at least one post per day a
+sale-prep post ("Best <category> deals to watch in Amazon <sale name> 2027"). When Amazon confirms dates, update the calendar page
+(`confirmed: true`, `dates`, bump `UPDATED`). Upcoming: Great Republic Day Sale (expected mid-January), Valentine's gifting (early February).
+
 ## Hard rules (Amazon Associates compliance)
 - **Never invent ASINs, prices, MRPs, ratings, or review counts.** Use `search:` links only, unless an ASIN/price was verified live on Amazon.in in this run.
 - Never claim to have personally tested a product.
