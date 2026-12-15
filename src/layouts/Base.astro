@@ -10,8 +10,10 @@ interface Props {
   type?: 'website' | 'article';
   schema?: object | object[];
   noindex?: boolean;
+  image?: string;
 }
-const { title, description = SITE.description, type = 'website', schema, noindex = false } = Astro.props;
+const { title, description = SITE.description, type = 'website', schema, noindex = false, image } = Astro.props;
+const ogImage = image ? new URL(image, SITE.url).toString() : undefined;
 const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).toString();
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
@@ -35,7 +37,10 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={SITE.locale} />
-    <meta name="twitter:card" content="summary" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:width" content="1200" />}
+    {ogImage && <meta property="og:image:height" content="630" />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>

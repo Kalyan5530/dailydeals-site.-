@@ -5,6 +5,6 @@ import mdx from '@astrojs/mdx';
 export default defineConfig({
   site: 'https://dailydealsworldwide.shop',
   trailingSlash: 'ignore',
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !page.includes('/dashboard') })],
   build: { inlineStylesheets: 'always' },
 });

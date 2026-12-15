@@ -27,6 +27,7 @@ const schema = [
     author: { '@type': 'Person', name: SITE.ownerName },
     publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
     mainEntityOfPage: url,
+    image: `${SITE.url}/img/og/${post.id}.png`,
     inLanguage: SITE.lang,
   },
   {
@@ -53,7 +54,7 @@ const schema = [
     : []),
 ];
 ---
-<Base title={d.title} description={d.description} type="article" schema={schema}>
+<Base title={d.title} description={d.description} type="article" schema={schema} image={`/img/og/${post.id}.png`}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/category/${cat.slug}/`}>{cat.name}</a></nav>
   <article class="post">
     <header>
