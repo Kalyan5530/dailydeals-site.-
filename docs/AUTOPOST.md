@@ -4,7 +4,7 @@ Instructions for the scheduled job (Claude) that adds one deal post per day.
 
 ## Steps
 1. `git pull`, then `npm ci`.
-2. Pick today's category by rotation: day-of-year mod 6 over
+2. Pick the category by rotation (if multiple runs per day, rotate by run: (day-of-year*3 + run-of-day) mod 6) over
    `fashion, beauty, home-kitchen, luggage, jewellery, furniture`.
 3. List `src/content/posts/` and read titles. Choose a **new** topic in that category
    (no duplicate or near-duplicate titles). Good formats for Indian buyers:
@@ -14,6 +14,12 @@ Instructions for the scheduled job (Claude) that adds one deal post per day.
    - `description` ≤ 170 characters, includes the main keyword.
    - 120 to 250 words of useful intro + "How we chose" / buying tips, written for India (₹, Indian sizes, climate, brands available on Amazon.in).
    - 5 to 10 `deals`. Each one has `title`, `search` (specific Amazon.in search words), `summary`, 2 to 3 `pros`, 1 `cons`, and an optional `badge`.
+   - **Feature top brands** sold on Amazon.in. Put the brand in both `title` and `search`, e.g. `title: "Prestige Iris 750W mixer grinder"`, `search: "Prestige Iris 750W mixer grinder"`.
+     Use real, well-known product lines only. Examples by category:
+     fashion: Levi's, Allen Solly, Puma, Fastrack, Titan, Bata, Campus, BIBA, W; beauty: Lakmé, Maybelline, Minimalist, The Derma Co, Mamaearth, Nivea, Cetaphil, L'Oréal;
+     home-kitchen: Prestige, Pigeon, Philips, Bajaj, Milton, Borosil, Butterfly, Havells; luggage: American Tourister, Safari, VIP, Skybags, Wildcraft;
+     jewellery: GIVA, Zaveri Pearls, Shining Diva, Peora, Silver Shine; furniture: Green Soul, Wakefit, Sleepyhead, Nilkamal, Featherlite.
+   - If several runs happen per day, check today's existing posts and pick a different category/topic for each run.
 5. `npm run build` must pass. Then commit as `post: <title>` and push (or open a PR, per current mode).
 
 ## Hard rules (Amazon Associates compliance)
