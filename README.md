@@ -43,6 +43,6 @@ Set `draft: true` to hide a post. Add `updated: YYYY-MM-DD` when you refresh pri
 - Don't copy product photos from Amazon pages. Use images from SiteStripe / PA-API or your own.
 - Links use `rel="sponsored nofollow"` as Google requires for affiliate links.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-Build command `npm run build`, output directory `dist`, environment variable `NODE_VERSION=22`.
+Connected via Cloudflare Workers Builds: build command `npm run build`, deploy command `npx wrangler deploy` (reads `wrangler.jsonc`, which serves `dist/` as static assets). Set `NODE_VERSION=22`.
