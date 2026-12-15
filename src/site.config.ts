@@ -50,10 +50,10 @@ export const inr = (n: number) =>
 // ------------------------------------------------------------
 export const GOOGLE_ADS = {
   // Google tag ID from Google Ads -> Goals -> Conversions, looks like 'AW-1234567890'.
-  id: '',
+  id: 'AW-18637647712',
   // Conversion label of the "Amazon outbound click" action (the part after the '/'
   // in send_to: 'AW-1234567890/AbCdEfGh123'). Leave '' to load the tag without conversions.
-  amazonClickLabel: '',
+  amazonClickLabel: 'bZk1CMy0rM0dEODej7dF',
   // A SECOND Amazon tracking ID used only for visitors who arrived from a Google ad
   // (create it in Associates Central -> Manage Tracking IDs, e.g. 'dailydeal-ads-21').
   // Your Associates earnings report then shows exactly what the ads earned.
