@@ -8,6 +8,11 @@ on:
   push:
     branches: [main]
     paths: ['src/content/posts/**']
+  workflow_dispatch:
+    inputs:
+      post:
+        description: 'Post file to (re)send, e.g. src/content/posts/best-cabin-trolley-bags.md'
+        required: true
 
 concurrency:
   group: social-autopost
@@ -32,7 +37,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Send one post (manual run)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          POST: ${{ inputs.post }}
+        run: |
+          [[ "$POST" =~ ^src/content/posts/[a-z0-9-]+\.mdx?$ && -f "$POST" ]] || { echo "::error::not a post file: $POST"; exit 1; }
+          rc=0
+          node scripts/social-post.mjs "$POST" --send || rc=1
+          node scripts/instagram-post.mjs "$POST" || rc=1
+          exit $rc
       - name: Post each new post
+        if: github.event_name == 'push'
         env:
           BEFORE: ${{ github.event.before }}
         run: |
