@@ -7,6 +7,7 @@ const path = Astro.url.pathname;
     <a href="/" class="logo" aria-label={`${SITE.name} home`}>🛍️ <span>{SITE.shortName}</span></a>
     <nav aria-label="Main">
       <a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Latest deals</a>
+      <a href="/amazon-sale-calendar/" aria-current={path.startsWith('/amazon-sale-calendar') ? 'page' : undefined}>Sale dates</a>
       <a href="/about/">About</a>
     </nav>
   </div>

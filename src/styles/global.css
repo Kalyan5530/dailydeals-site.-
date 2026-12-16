@@ -69,3 +69,16 @@ blockquote { margin: 1rem 0; padding: .7rem 1rem; border-left: 4px solid var(--b
 .btn-alt { background: transparent; color: var(--brand); border: 2px solid var(--brand); padding: .55rem 1rem; }
 .btn-alt:hover { background: var(--brand); color: #fff; }
 .store-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+
+/* Share + community CTAs */
+.share, .join-links { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1.2rem 0; }
+.sh { display: inline-block; padding: .45rem .9rem; border-radius: 99px; color: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; border: 0; cursor: pointer; font-family: inherit; }
+.sh.wa { background: #1fa855; } .sh.tg { background: #229ed9; } .sh.x { background: #111; } .sh.fb { background: #1877f2; }
+.sh.ig { background: #d62976; } .sh.yt { background: #e00; } .sh.pin { background: #e60023; } .sh.copy { background: #555; }
+.join { background: #eef8ff; border: 1px solid #bfe3fb; border-radius: var(--radius); padding: 1rem 1.2rem; margin: 1.5rem 0; }
+.join p { margin: 0; }
+.sale-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+.sale-table th, .sale-table td { border: 1px solid var(--line); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+.sale-table th { background: #fff3e8; }
+@media (max-width: 520px) { .bar nav a { margin-left: .55rem; font-size: .85rem; } .logo { font-size: 1rem; } }

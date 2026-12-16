@@ -2,11 +2,11 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getPosts } from '../../../lib/posts';
 import { renderCard } from '../../../lib/card-image';
 
-// /img/og/<slug>.png (1200x630) and /img/pin/<slug>.png (1000x1500)
+// /img/og/<slug>.png (1200x630), /img/pin/<slug>.png (1000x1500), /img/ig/<slug>.png (1080x1350)
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getPosts();
   return posts.flatMap((post) =>
-    (['og', 'pin'] as const).map((format) => ({ params: { format, slug: post.id }, props: { post, format } })),
+    (['og', 'pin', 'ig'] as const).map((format) => ({ params: { format, slug: post.id }, props: { post, format } })),
   );
 };
 

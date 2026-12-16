@@ -15,9 +15,10 @@ const family = 'NS-latin, NS-latin-ext, NS-devanagari';
 
 const h = (type: string, style: Record<string, unknown>, children?: unknown) => ({ type, props: { style, children } });
 
-export async function renderCard(opts: { title: string; category: string; count: number; format: 'og' | 'pin' }) {
-  const pin = opts.format === 'pin';
-  const [width, height] = pin ? [1000, 1500] : [1200, 630];
+export async function renderCard(opts: { title: string; category: string; count: number; format: 'og' | 'pin' | 'ig' }) {
+  // pin = Pinterest 1000x1500, ig = Instagram feed portrait 1080x1350 (same large type as pin)
+  const pin = opts.format !== 'og';
+  const [width, height] = opts.format === 'pin' ? [1000, 1500] : opts.format === 'ig' ? [1080, 1350] : [1200, 630];
   const cat = CATEGORIES.find((c) => c.slug === opts.category)?.name ?? '';
   const tree = h(
     'div',

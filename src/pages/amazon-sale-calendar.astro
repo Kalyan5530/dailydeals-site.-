@@ -1,0 +1,61 @@
+---
+// Evergreen SEO hub: people search "next Amazon sale date" all year.
+// Update `SALES` when Amazon announces dates (set `confirmed: true` and `dates`).
+import Base from '../layouts/Base.astro';
+import JoinChannels from '../components/JoinChannels.astro';
+import ShareButtons from '../components/ShareButtons.astro';
+import { SITE } from '../site.config';
+
+const UPDATED = '2026-12-15';
+const SALES = [
+  { name: 'Great Republic Day Sale', when: 'Mid-January (2026 edition started 16 Jan)', dates: '', confirmed: false, shop: 'Electronics, home appliances, fashion, winter wear' },
+  { name: 'Valentine’s Day gifting store', when: 'Early February', dates: '', confirmed: false, shop: 'Jewellery, watches, perfume, gifts' },
+  { name: 'Holi & spring sales', when: 'March', dates: '', confirmed: false, shop: 'Colours, white kurtas, skincare' },
+  { name: 'Great Summer Sale', when: 'May', dates: '', confirmed: false, shop: 'ACs, coolers, fans, summer fashion' },
+  { name: 'Prime Day', when: 'Usually July (Prime members only)', dates: '', confirmed: false, shop: 'Everything; biggest Prime-only discounts' },
+  { name: 'Great Freedom Festival', when: 'Early August', dates: '', confirmed: false, shop: 'Electronics, back-to-college, Raksha Bandhan gifts' },
+  { name: 'Great Indian Festival', when: 'Late September to early October (2026 edition started 8 Oct)', dates: '', confirmed: false, shop: 'The year’s biggest sale: Diwali, Navratri, Durga Puja shopping' },
+  { name: 'Black Friday / wedding season deals', when: 'Late November to December', dates: '', confirmed: false, shop: 'Luggage, jewellery, ethnic wear, furniture' },
+];
+const title = 'Amazon Sale Calendar 2027: Next Amazon India Sale Dates';
+const description = 'Every big Amazon.in sale in one place: Republic Day, Prime Day, Great Indian Festival and more. When they usually happen and what to buy.';
+const url = new URL('/amazon-sale-calendar/', SITE.url).toString();
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: title,
+  description,
+  url,
+  dateModified: UPDATED,
+  inLanguage: SITE.lang,
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <article class="post">
+    <h1>📅 Amazon India sale calendar 2027</h1>
+    <p class="muted">Updated {new Date(UPDATED).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}. Amazon usually confirms exact dates one to two weeks before each sale; we update this page as soon as they do.</p>
+    <p class="disclosure-box">This page has affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. <a href="/disclosure/">Learn more</a>.</p>
+    <JoinChannels />
+    <table class="sale-table">
+      <thead><tr><th>Sale</th><th>When</th><th>Best for</th></tr></thead>
+      <tbody>
+        {SALES.map((s) => (
+          <tr>
+            <td><strong>{s.name}</strong></td>
+            <td>{s.confirmed ? <strong>{s.dates} ✅ confirmed</strong> : <>{s.when} <span class="muted">(expected)</span></>}</td>
+            <td>{s.shop}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <h2>How to get the best price in an Amazon sale</h2>
+    <ul>
+      <li><strong>Add to cart a week early.</strong> Watch the price before the sale so you know a real discount from an inflated MRP.</li>
+      <li><strong>Check bank offers.</strong> Most big sales add 10% instant discount on selected credit and debit cards, which often beats the headline deal.</li>
+      <li><strong>Prime Early Access.</strong> Prime members usually get in 12 to 24 hours before everyone else, and lightning deals sell out first.</li>
+      <li><strong>Lightning deals move fast.</strong> They last a few hours or until stock runs out. That is why we post them to our channels the moment we spot them.</li>
+    </ul>
+    <p><a class="btn" href="/blog/">See today’s handpicked deals</a></p>
+    <ShareButtons url={url} title={title} />
+  </article>
+</Base>
