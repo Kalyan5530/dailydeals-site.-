@@ -58,5 +58,5 @@ export const GOOGLE_ADS = {
   // (create it in Associates Central -> Manage Tracking IDs, e.g. 'dailydeal-ads-21').
   // Your Associates earnings report then shows exactly what the ads earned.
   // Leave '' to use AMAZON_TAG for everyone.
-  adsAmazonTag: '',
+  adsAmazonTag: 'dailydealads-21',
 };
