@@ -23,7 +23,7 @@ export const SITE = {
 // Community channels. Leave a value '' to hide it everywhere on the site.
 // Paste the public invite link once you create the channel.
 export const SOCIAL = {
-  telegram: '', // e.g. 'https://t.me/dailydealsworldwide'
+  telegram: 'https://t.me/dailydealzind',
   whatsapp: '', // e.g. 'https://whatsapp.com/channel/XXXX'
   instagram: '', // e.g. 'https://instagram.com/dailydealsworldwide'
   youtube: '', // e.g. 'https://youtube.com/@dailydealsworldwide'
