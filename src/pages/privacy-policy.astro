@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site.config';
+import { SITE, activeStores } from '../site.config';
+const others = activeStores().filter((s) => s.id !== 'amazon');
 const updated = '15 December 2026';
 ---
 <Base title="Privacy policy" description={`How ${SITE.name} handles your data.`}>
@@ -16,6 +17,7 @@ const updated = '15 December 2026';
     </ul>
     <h2>Amazon and affiliate links</h2>
     <p>Our links go to Amazon.in. When you click one, Amazon may set cookies on your device to track the referral so we can earn a commission. Amazon's own <a href="https://www.amazon.in/gp/help/customer/display.html?nodeId=200534380" rel="nofollow noopener" target="_blank">privacy notice</a> applies to anything you do on Amazon.in.</p>
+    {others.length > 0 && <p>Some links go to {others.map((s) => s.name).join(' and ')} through an affiliate network, which may set its own tracking cookies when you click. Each store's own privacy policy applies to anything you do on its site.</p>}
     <h2>Third-party cookies</h2>
     <p>Third parties, including Amazon, may place and read cookies on your browser, or use web beacons to collect information, as a result of ad serving on this site.</p>
     <h2>Your choices</h2>

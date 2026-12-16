@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site.config';
+import { SITE, storeList } from '../site.config';
 ---
 <Base title="About us" description={`Who runs ${SITE.name} and how we pick deals.`}>
   <article class="prose">
     <h1>About {SITE.name}</h1>
-    <p>Hi, I'm {SITE.ownerName}. {SITE.name} is a small, independent site that finds genuinely good deals on Amazon.in for shoppers across India.</p>
+    <p>Hi, I'm {SITE.ownerName}. {SITE.name} is a small, independent site that finds genuinely good deals on {storeList()} for shoppers across India.</p>
     <h2>How we pick products</h2>
     <ul>
       <li>We look at ratings, the number of reviews, and recent price history, not just the discount percentage.</li>
@@ -13,7 +13,7 @@ import { SITE } from '../site.config';
       <li>We never accept payment from brands to be listed.</li>
     </ul>
     <h2>How this site makes money</h2>
-    <p>When you buy through our links, Amazon pays us a small commission. You pay the same price. Read our full <a href="/disclosure/">affiliate disclosure</a>.</p>
+    <p>When you buy through our links, the store pays us a small commission. You pay the same price. Read our full <a href="/disclosure/">affiliate disclosure</a>.</p>
     <h2>Contact</h2>
     <p>Email: <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a></p>
   </article>

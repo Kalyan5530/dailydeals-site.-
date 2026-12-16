@@ -27,6 +27,12 @@ Instructions for the scheduled job (Claude) that adds one deal post per day.
    - If several runs happen per day, check today's existing posts and pick a different category/topic for each run.
 5. `npm run build` must pass. Then commit as `post: <title>` and push (or open a PR, per current mode).
 
+## Flipkart and Myntra (only when set up)
+- Check `FLIPKART` and `MYNTRA` in `src/site.config.ts`. If a store's fields are all empty, it is **off**: use Amazon only.
+- When Myntra is on: in fashion, beauty and jewellery posts, 2 to 3 of the deals may be `store: myntra` (Myntra brands such as Roadster, HRX, Mast & Harbour, Libas, plus the big brands).
+- When Flipkart is on: add `also: [{ store: flipkart }]` to deals for well-known branded products that Flipkart also sells.
+- Never use a `link:` you did not get from the affiliate network. See docs/STORES.md.
+
 ## SEO rules for titles (quick wins)
 - Target long-tail searches a new site can rank for: "best <product> under ₹<price>", "best <product> for <use case> in India", "<brand A> vs <brand B>". Avoid head terms like "best phones".
 - Put the year in titles of buying guides when relevant ("... in 2027"); update `updated:` when refreshing an old post instead of writing a near-duplicate.
