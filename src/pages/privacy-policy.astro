@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SITE } from '../site.config';
+import { SITE, GOOGLE_ADS } from '../site.config';
 const updated = '15 December 2026';
 ---
 <Base title="Privacy policy" description={`How ${SITE.name} handles your data.`}>
@@ -13,6 +13,7 @@ const updated = '15 December 2026';
       <li><strong>No accounts, no forms.</strong> We do not ask for your name, phone number or address.</li>
       <li><strong>Hosting logs.</strong> Our host (Cloudflare) may process technical data such as IP address, browser type and pages visited to deliver and secure the site.</li>
       <li><strong>Analytics.</strong> If enabled, we use privacy-friendly, cookie-less analytics (Cloudflare Web Analytics) to count visits in aggregate.</li>
+      {GOOGLE_ADS.id && <li><strong>Google Ads.</strong> We advertise on Google. If you arrive from one of our ads, Google's tag sets cookies to measure whether you clicked through to a store, so we can tell which ads are useful. We also remember in your browser, for 24 hours, that you came from an ad. See <a href="https://policies.google.com/technologies/ads" rel="nofollow noopener" target="_blank">how Google uses data from sites that use its services</a>.</li>}
     </ul>
     <h2>Amazon and affiliate links</h2>
     <p>Our links go to Amazon.in. When you click one, Amazon may set cookies on your device to track the referral so we can earn a commission. Amazon's own <a href="https://www.amazon.in/gp/help/customer/display.html?nodeId=200534380" rel="nofollow noopener" target="_blank">privacy notice</a> applies to anything you do on Amazon.in.</p>

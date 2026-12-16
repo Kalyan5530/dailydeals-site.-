@@ -1,0 +1,47 @@
+---
+// Google Ads tag + "Amazon outbound click" conversion + ads-only Amazon tracking ID.
+// Renders nothing until GOOGLE_ADS.id is set in src/site.config.ts.
+import { GOOGLE_ADS, AMAZON_TAG } from '../site.config';
+const { id, amazonClickLabel, adsAmazonTag } = GOOGLE_ADS;
+const enabled = /^AW-\d+$/.test(id);
+const cfg = { id, sendTo: amazonClickLabel ? `${id}/${amazonClickLabel}` : '', adsTag: adsAmazonTag, tag: AMAZON_TAG };
+---
+{enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>}
+{enabled && (
+  <script is:inline define:vars={{ cfg }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', cfg.id);
+
+    // Remember for 24 h (Amazon's cookie window) that this visitor came from a Google ad.
+    var KEY = 'dd_ads_visit', DAY = 864e5, q = new URLSearchParams(location.search), fromAd = false;
+    try {
+      if (q.has('gclid') || q.has('gbraid') || q.has('wbraid') || q.get('utm_medium') === 'cpc') localStorage.setItem(KEY, String(Date.now()));
+      fromAd = Date.now() - Number(localStorage.getItem(KEY) || 0) < DAY;
+    } catch (e) {}
+
+    function isAmazon(a) { return /(^|\.)amazon\.in$/.test(a.hostname) || a.hostname === 'amzn.to'; }
+
+    // Ad visitors get the ads-only tracking ID so Associates reports separate ad earnings.
+    if (fromAd && cfg.adsTag) {
+      var swap = function () {
+        document.querySelectorAll('a[href]').forEach(function (a) {
+          if (/(^|\.)amazon\.in$/.test(a.hostname) && a.search.indexOf('tag=' + cfg.tag) !== -1) {
+            var u = new URL(a.href); u.searchParams.set('tag', cfg.adsTag); a.href = u.toString();
+          }
+        });
+      };
+      document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', swap) : swap();
+    }
+
+    // Count a conversion each time someone clicks through to Amazon.
+    if (cfg.sendTo) {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a || !isAmazon(a)) return;
+        gtag('event', 'conversion', { send_to: cfg.sendTo, transport_type: 'beacon' });
+      }, true);
+    }
+  </script>
+)}
