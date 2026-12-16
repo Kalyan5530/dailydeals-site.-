@@ -40,7 +40,7 @@ While a sale is **live** (confirmed dates include today), every run writes a "<S
 
 ## After pushing (automatic, nothing to do)
 GitHub Actions then: pings IndexNow with the new URLs, and posts the new post (with its auto-generated card image)
-to Telegram and Instagram if their secrets are set. Share images live at `/og/<slug>.png` and `/social/<slug>.png`.
+to Telegram and Instagram if their secrets are set. Share images live at `/img/og/<slug>.png`, `/img/pin/<slug>.png` and `/img/ig/<slug>.png`.
 
 ## Hard rules (Amazon Associates compliance)
 - **Never invent ASINs, prices, MRPs, ratings, or review counts.** Use `search:` links only, unless an ASIN/price was verified live on Amazon.in in this run.

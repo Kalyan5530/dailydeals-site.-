@@ -38,7 +38,7 @@ jobs:
             grep -q 'rel="canonical"' page.html || note "$u has no canonical link"
             if [[ "$u" == */blog/?*/ ]]; then
               slug=$(basename "$u")
-              [[ $(curl -s -o /dev/null -w '%{http_code}' "$SITE/og/$slug.png") == 200 ]] || note "$u share image /og/$slug.png missing"
+              [[ $(curl -s -o /dev/null -w '%{http_code}' "$SITE/img/og/$slug.png") == 200 ]] || note "$u share image /img/og/$slug.png missing"
               grep -q 'As an Amazon Associate' page.html || note "$u is missing the Amazon Associates disclosure"
               bad=$(grep -o 'https://www.amazon.in/[^"]*' page.html | grep -v 'tag=dailydeal056e-21' | head -3 || true)
               [[ -z "$bad" ]] || note "$u has Amazon links without the tracking tag: $bad"

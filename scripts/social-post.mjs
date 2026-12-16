@@ -42,7 +42,7 @@ const api = (method, payload) =>
   }).then((r) => r.json());
 
 // Prefer the auto-generated portrait card as a photo post; fall back to a text post with a link preview.
-const photo = `https://dailydealsworldwide.shop/social/${slug}.png`;
+const photo = `https://dailydealsworldwide.shop/img/ig/${slug}.png`;
 let body = text.length <= 1024 ? await api('sendPhoto', { chat_id: chat, photo, caption: text }) : { ok: false };
 if (!body.ok) body = await api('sendMessage', { chat_id: chat, text, link_preview_options: { url, prefer_large_media: true } });
 if (!body.ok) { console.error('Telegram error:', body.description); process.exit(1); }

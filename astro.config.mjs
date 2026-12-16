@@ -21,6 +21,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      filter: (page) => !page.includes('/dashboard'),
       serialize(item) {
         const path = new URL(item.url).pathname;
         const lm = lastmod.get(path) ?? (path === '/' || path === '/blog/' || path.startsWith('/category/') ? newest : undefined);

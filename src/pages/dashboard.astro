@@ -1,0 +1,59 @@
+---
+// Post tracker: every post with its site, Pinterest, Blogger and Reddit status in one table.
+// Not linked anywhere, noindex, and excluded from the sitemap.
+import Base from '../layouts/Base.astro';
+import { CATEGORIES, SITE } from '../site.config';
+import { getPosts, fmtDate } from '../lib/posts';
+import log from '../../data/crosspost-log.json';
+
+const posts = await getPosts();
+const L = log as Record<string, Record<string, { status: string; url?: string; error?: string; at: string }>>;
+const byCat = Object.fromEntries(CATEGORIES.map((c) => [c.slug, posts.filter((p) => p.data.category === c.slug).length]));
+const count = (platform: string) => posts.filter((p) => L[p.id]?.[platform]?.status === 'ok').length;
+const redditSubmit = (p: (typeof posts)[number]) =>
+  `https://www.reddit.com/submit?url=${encodeURIComponent(`${SITE.url}/blog/${p.id}/?utm_source=reddit&utm_medium=social`)}&title=${encodeURIComponent(p.data.title)}`;
+---
+<Base title="Post tracker" noindex>
+  <h1>📊 Post tracker</h1>
+  <div class="stats">
+    <div><strong>{posts.length}</strong><span>site posts</span></div>
+    <div><strong>{count('pinterest')}</strong><span>on Pinterest</span></div>
+    <div><strong>{count('blogger')}</strong><span>on Blogger</span></div>
+    {CATEGORIES.map((c) => <div><strong>{byCat[c.slug]}</strong><span>{c.name}</span></div>)}
+  </div>
+  <p class="muted">Clicks and visits by source (Pinterest, Blogger, Reddit, Google): Cloudflare dashboard → Analytics &amp; Logs → Web Analytics. Cross-post links carry <code>utm_source</code> tags.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Date</th><th>Post</th><th>Category</th><th>Pinterest</th><th>Blogger</th><th>Reddit</th></tr></thead>
+      <tbody>
+        {posts.map((p) => {
+          const e = L[p.id] ?? {};
+          const cell = (k: string) =>
+            e[k]?.status === 'ok' ? <a href={e[k].url} target="_blank">✅ View</a>
+            : e[k]?.status === 'error' ? <span title={e[k].error}>❌ Failed</span>
+            : <span class="muted">⏳ Pending</span>;
+          return (
+            <tr>
+              <td>{fmtDate(p.data.date)}</td>
+              <td><a href={`/blog/${p.id}/`}>{p.data.title}</a></td>
+              <td>{CATEGORIES.find((c) => c.slug === p.data.category)?.name}</td>
+              <td>{cell('pinterest')}</td>
+              <td>{cell('blogger')}</td>
+              <td><a href={redditSubmit(p)} target="_blank" rel="noopener">Share manually ↗</a></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</Base>
+<style>
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .6rem; margin: 1rem 0; }
+  .stats div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .7rem; display: flex; flex-direction: column; }
+  .stats strong { font-size: 1.6rem; color: var(--brand); }
+  .stats span { font-size: .8rem; color: var(--muted); }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: .92rem; }
+  th, td { padding: .55rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #fff3e8; white-space: nowrap; }
+</style>

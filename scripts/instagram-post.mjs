@@ -35,7 +35,7 @@ const g = async (path, params) => {
   return j;
 };
 
-const image_url = `https://dailydealsworldwide.shop/social/${slug}.png`;
+const image_url = `https://dailydealsworldwide.shop/img/ig/${slug}.png`;
 const { id: creation_id } = await g(`${user}/media`, { image_url, caption });
 // Instagram processes the image asynchronously; give it a moment before publishing.
 for (let i = 0; i < 10; i++) {
