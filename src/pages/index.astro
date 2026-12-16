@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
+import JoinChannels from '../components/JoinChannels.astro';
 import { SITE, CATEGORIES } from '../site.config';
 import { getPosts } from '../lib/posts';
 const posts = (await getPosts()).slice(0, 9);
@@ -18,7 +19,9 @@ const schema = {
     <h1>Today's best Amazon.in deals 🇮🇳</h1>
     <p>{SITE.tagline}. We dig through thousands of listings so you only see products worth your money.</p>
     <a class="btn" href="/blog/">See the latest deals</a>
+    <a class="btn" style="margin-left:.5rem;background:#111" href="/amazon-sale-calendar/">Amazon sale calendar</a>
   </section>
+  <JoinChannels />
 
   <h2>Shop by category</h2>
   <div class="cat-grid">

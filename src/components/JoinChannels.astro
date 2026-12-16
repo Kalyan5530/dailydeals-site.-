@@ -1,0 +1,21 @@
+---
+// "Get deals first" call to action. Renders nothing until a link is set in SOCIAL (site.config.ts).
+import { SOCIAL } from '../site.config';
+const items = [
+  { key: 'telegram', label: 'Join on Telegram', cls: 'tg' },
+  { key: 'whatsapp', label: 'Follow on WhatsApp', cls: 'wa' },
+  { key: 'instagram', label: 'Instagram', cls: 'ig' },
+  { key: 'youtube', label: 'YouTube Shorts', cls: 'yt' },
+  { key: 'pinterest', label: 'Pinterest', cls: 'pin' },
+].filter((i) => SOCIAL[i.key as keyof typeof SOCIAL]);
+---
+{items.length > 0 && (
+  <aside class="join" aria-label="Get deals first">
+    <p><strong>⚡ Get flash deals before they sell out.</strong> Lightning deals last minutes, not days. Join free:</p>
+    <div class="join-links">
+      {items.map((i) => (
+        <a class={`sh ${i.cls}`} href={SOCIAL[i.key as keyof typeof SOCIAL]} target="_blank" rel="noopener">{i.label}</a>
+      ))}
+    </div>
+  </aside>
+)}

@@ -2,6 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import DealBox from '../../components/DealBox.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import JoinChannels from '../../components/JoinChannels.astro';
 import { SITE, CATEGORIES, amazonUrl } from '../../site.config';
 import { getPosts, fmtDate } from '../../lib/posts';
 
@@ -63,11 +65,15 @@ const schema = [
         {d.updated && <> · Updated <time datetime={d.updated.toISOString()}>{fmtDate(d.updated)}</time></>}</p>
       <p class="disclosure-box">This post has affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. <a href="/disclosure/">Learn more</a>.</p>
     </header>
+    <ShareButtons url={url} title={d.title} />
+    <JoinChannels />
     <div class="prose"><Content components={{ DealBox }} /></div>
     {d.deals.length > 0 && (
       <section class="deals" aria-label="Deals">
         {d.deals.map((x, i) => <DealBox {...x} rank={i + 1} asOf={updated} />)}
       </section>
     )}
+    <JoinChannels />
+    <ShareButtons url={url} title={d.title} />
   </article>
 </Base>
