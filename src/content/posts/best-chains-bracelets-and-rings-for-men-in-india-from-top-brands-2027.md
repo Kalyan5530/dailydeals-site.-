@@ -1,6 +1,6 @@
 ---
 title: "Best Chains, Bracelets and Rings for Men in India from Top Brands (2027)"
-description: "Best men's jewellery in India: silver chains, bracelets, rings, kadas and kurta buttons from GIVA, Clara, Peora, Yellow Chimes and more on Amazon.in."
+description: "Best men's jewellery in India: silver chains, bracelets, rings and kadas from GIVA, Clara, Peora, Yellow Chimes and more on Amazon.in."
 date: 2026-12-31
 category: jewellery
 tags: [mens-jewellery, chains, bracelets, rings, kada, gifts-for-him]
