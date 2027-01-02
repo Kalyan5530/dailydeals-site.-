@@ -2,13 +2,19 @@
 // Reusable product / deal box.
 // Use it automatically via the `deals:` list in a post's frontmatter,
 // or inline inside an .mdx post: <DealBox title="..." asin="B0..." price={499} mrp={999} />
-import { amazonUrl, inr } from '../site.config';
+//   Flipkart / Myntra: <DealBox store="myntra" title="..." search="..." />
+// Renders nothing if the deal's store isn't set up yet in site.config.ts.
+import { STORES, inr, type StoreId } from '../site.config';
+import { dealHref } from '../lib/deals';
 
 interface Props {
   title: string;
+  store?: StoreId;
   asin?: string;
   search?: string;
   url?: string;
+  link?: string;
+  also?: { store: StoreId; search?: string; url?: string; link?: string }[];
   price?: number;
   mrp?: number;
   rating?: number;
@@ -20,13 +26,18 @@ interface Props {
   rank?: number;
   asOf?: Date;
 }
-const { title, asin, search, url, price, mrp, rating, image, badge, pros = [], cons = [], summary, rank, asOf } = Astro.props;
-const href = amazonUrl({ asin, url, search: search ?? title });
+const { title, store = 'amazon', asin, search, url, link, also = [], price, mrp, rating, image, badge, pros = [], cons = [], summary, rank, asOf } = Astro.props;
+const href = dealHref({ title, store, asin, search, url, link });
+const storeName = STORES[store].name;
+const alts = also
+  .filter((a) => a.store !== store)
+  .map((a) => ({ name: STORES[a.store].name, href: dealHref({ ...a, title, search: a.search ?? search }) }))
+  .filter((a) => a.href);
 const off = price && mrp && mrp > price ? Math.round(((mrp - price) / mrp) * 100) : null;
 const stars = rating ? '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating)) : null;
 const asOfText = asOf?.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 ---
-<article class="deal">
+{href && <article class="deal" data-store={store}>
   {badge && <span class="badge">{badge}</span>}
   <div class="deal-media">
     {image ? <img src={image} alt={title} loading="lazy" width="160" height="160" /> : <span class="deal-ph" aria-hidden="true">{rank ?? '🛒'}</span>}
@@ -49,8 +60,9 @@ const asOfText = asOf?.toLocaleDateString('en-IN', { day: 'numeric', month: 'sho
           {off && <span class="off">{off}% off</span>}
         </p>
       ) : null}
-      <a class="btn" href={href} target="_blank" rel="sponsored nofollow noopener">Check price on Amazon →</a>
+      <a class="btn" href={href} target="_blank" rel="sponsored nofollow noopener">Check price on {storeName} →</a>
+      {alts.map((a) => <a class="btn btn-alt" href={a.href} target="_blank" rel="sponsored nofollow noopener">Also on {a.name}</a>)}
     </div>
     {price && asOfText && <p class="asof muted">Price as of {asOfText}; it may have changed.</p>}
   </div>
-</article>
+</article>}

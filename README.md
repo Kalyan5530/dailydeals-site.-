@@ -1,12 +1,13 @@
 # Daily Deals Worldwide
 
-Static Amazon.in affiliate deals site for **dailydealsworldwide.shop**, built with [Astro](https://astro.build) and hosted free on Cloudflare Pages.
+Static affiliate deals site (Amazon.in, plus Flipkart and Myntra once set up) for **dailydealsworldwide.shop**, built with [Astro](https://astro.build) and hosted free on Cloudflare Pages.
 
 ## Day-to-day
 
 | Task | How |
 |---|---|
 | Set your Amazon tag | Edit `AMAZON_TAG` in `src/site.config.ts` |
+| Turn on Flipkart / Myntra | Fill `FLIPKART` / `MYNTRA` in `src/site.config.ts` (see [docs/STORES.md](docs/STORES.md)) |
 | New post | `npm run new-post -- "Best Lipsticks Under ₹500" beauty`, then fill the `.md` file |
 | Preview locally | `npm install && npm run dev` → http://localhost:4321 |
 | Publish | Commit and push to `main`. Cloudflare rebuilds in about a minute |
@@ -22,7 +23,11 @@ Products go in the `deals:` list in the frontmatter and render automatically as 
 deals:
   - title: "Product name"
     asin: "B0XXXXXXXX"   # best: links straight to the product
-    # search: "words"    # or an Amazon search instead of an ASIN
+    # search: "words"    # or a store search instead of an ASIN
+    # store: myntra      # amazon (default) | flipkart | myntra
+    # link: "https://..."  # ready-made network short link (EarnKaro / Cuelinks)
+    # also:              # extra "Also on Flipkart" button
+    #   - { store: flipkart, search: "words" }
     price: 499           # optional ₹, shown with a "price as of" date
     mrp: 999             # optional, shows % off
     rating: 4.3

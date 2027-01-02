@@ -21,7 +21,11 @@ tags: []
 heroEmoji: "🔥"
 deals:
   - title: "Product name"
-    asin: "B0XXXXXXXX"      # or use: search: "amazon search words"
+    store: amazon           # amazon | flipkart | myntra (default amazon)
+    asin: "B0XXXXXXXX"      # Amazon only; or use: search: "store search words"
+    # also:                 # optional: same product on another store
+    #   - store: flipkart
+    #     search: "flipkart search words"
     price: 499              # optional, in ₹ (shows 'price as of' date)
     mrp: 999                # optional, shows % off
     rating: 4.3             # optional

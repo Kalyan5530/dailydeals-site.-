@@ -1,11 +1,12 @@
 ---
-import { SITE } from '../site.config';
+import { SITE, activeStores } from '../site.config';
+const stores = activeStores();
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container">
     <p class="disclosure-line">
-      As an Amazon Associate I earn from qualifying purchases. Prices and availability are accurate as of the date shown and are subject to change.
+      {stores.map((s) => s.disclosure).join(' ')} Prices and availability are accurate as of the date shown and are subject to change.
     </p>
     <nav aria-label="Footer">
       <a href="/about/">About</a>
@@ -13,6 +14,6 @@ const year = new Date().getFullYear();
       <a href="/privacy-policy/">Privacy policy</a>
       <a href="/rss.xml">RSS</a>
     </nav>
-    <p class="muted">© {year} {SITE.name}. Amazon, Amazon.in and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
+    <p class="muted">© {year} {SITE.name}. Amazon, Amazon.in and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.{stores.some((s) => s.id !== 'amazon') && ' Flipkart and Myntra names and logos are trademarks of their respective owners.'}</p>
   </div>
 </footer>
